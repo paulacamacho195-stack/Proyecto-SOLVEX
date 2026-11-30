@@ -286,6 +286,7 @@ class SolvexField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final String? Function(String?)? validator;
   final Iterable<String>? autofillHints;
+  final int maxLines;
 
   const SolvexField({
     super.key,
@@ -299,6 +300,7 @@ class SolvexField extends StatefulWidget {
     this.onChanged,
     this.validator,
     this.autofillHints,
+    this.maxLines = 1,
   });
 
   @override
@@ -338,6 +340,8 @@ class _SolvexFieldState extends State<SolvexField> {
             controller: widget.controller,
             keyboardType: widget.keyboardType,
             obscureText: widget.obscure,
+            maxLines: widget.obscure ? 1 : widget.maxLines,
+            minLines: widget.obscure ? 1 : widget.maxLines,
             onChanged: widget.onChanged,
             validator: widget.validator,
             autofillHints: widget.autofillHints,

@@ -15,4 +15,9 @@ class AppConfig {
     if (defaultTargetPlatform == TargetPlatform.android) return 'http://10.0.2.2:8000';
     return 'http://localhost:8000';
   }
+
+  /// Ubicacion por defecto de las solicitudes (Ciudad Bolivar, Bogota).
+  /// El mapa y el GPS llegan en una fase posterior.
+  static const double defaultLatitude = 4.5144;
+  static const double defaultLongitude = -74.1596;
 }
