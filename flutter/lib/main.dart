@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'api.dart';
+import 'screens/client/client_panel.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
@@ -115,7 +116,11 @@ class _RootScreenState extends State<RootScreen> {
           onLogin: () => _go(AppView.login),
         );
       case AppView.dashboard:
-        body = DashboardScreen(user: _session!, onLogout: _logout);
+        final user = _session!;
+        // Fase 2: panel del cliente. Tecnico y gerente siguen con la pantalla provisional.
+        body = user.role == 'cliente'
+            ? ClientPanel(user: user, onLogout: _logout)
+            : DashboardScreen(user: user, onLogout: _logout);
     }
 
     return PopScope(
